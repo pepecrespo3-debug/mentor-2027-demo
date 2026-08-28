@@ -3857,5 +3857,178 @@ function resetJourney(){
 
 renderNav();updateProgress();if(STATE.current==='profile')showProfile();else if(STATE.current==='book')showBook();else if(STATE.current==='how')showHowItWorks();else if(STATE.current==='dashboard')showDashboard();else if(STATE.current==='complete')showDemoComplete();else if(STATE.current==='unlock')showUnlock();else if(/^p(1|17|30|40|50|70)$/.test(STATE.current||''))showStep(STATE.current);else showDemoWelcome();
 </script>
+
+<!-- MENTOR 2027 · DEMO · GLOSARIO CONTEXTUAL INTEGRADO -->
+
+<style id="mentor2027-glossary-styles">
+.glossary-term{color:inherit;text-decoration-line:underline;text-decoration-style:dotted;text-decoration-thickness:1.5px;text-underline-offset:3px;text-decoration-color:var(--orange,#e9781f);cursor:help;border-radius:3px}
+.glossary-term:hover,.glossary-term:focus{color:var(--navy,#0f2d59);background:rgba(233,120,31,.10);outline:none}
+.glossary-popover{position:fixed;z-index:10000;width:min(340px,calc(100vw - 28px));background:#fff;color:#172033;border:1px solid #dfe5ee;border-radius:12px;box-shadow:0 14px 45px rgba(15,45,89,.20);padding:14px 16px 15px;font-family:Arial,Helvetica,sans-serif;line-height:1.45}
+.glossary-popover strong{display:block;color:var(--navy,#0f2d59);font-size:14px;margin:0 24px 5px 0}
+.glossary-popover p{margin:0;color:#41506a;font-size:14px}
+.glossary-close{position:absolute;right:8px;top:7px;width:28px;height:28px;border:0;background:transparent;color:#657085;font-size:20px;line-height:1;padding:0;cursor:pointer}
+.glossary-close:hover{color:#0f2d59}
+@media print{.glossary-popover{display:none!important}.glossary-term{text-decoration:none}}
+</style>
+
+<script>
+(() => {
+'use strict';
+const GLOSSARY={
+"capacidad de ejecución":"La capacidad real para convertir una decisión o propuesta en algo hecho.",
+"competencia municipal":"Aquello sobre lo que un Ayuntamiento tiene capacidad legal para actuar.",
+"competencias municipales":"Aquello sobre lo que un Ayuntamiento tiene capacidad legal para actuar.",
+"compromiso verificable":"Una promesa formulada de manera que después pueda comprobarse claramente si se ha cumplido.",
+"conflicto de interés":"Una situación en la que un interés personal puede influir, o parecer que influye, en una decisión pública.",
+"coste hundido":"Tiempo, dinero o esfuerzo ya gastado que no debería obligarnos a continuar con algo que ya no funciona.",
+"cuadro de mando":"Un conjunto reducido de datos e indicadores que permite seguir cómo está evolucionando un proyecto.",
+"diagnóstico estratégico":"Una visión ordenada de la situación que ayuda a identificar qué asuntos pueden condicionar realmente el futuro.",
+"efecto palanca":"Cuando actuar sobre una cuestión puede producir mejoras en muchas otras.",
+"hito de campaña":"Un momento importante de la campaña que requiere preparación o marca un avance.",
+"juicio de valor":"Una valoración basada en lo que consideramos mejor, justo o deseable, y no solamente en datos.",
+"línea base":"La situación inicial que utilizamos después para comprobar si algo ha mejorado.",
+"objetivo de transformación":"El cambio importante que queremos conseguir en una determinada realidad.",
+"objetivos de transformación":"Los cambios importantes que queremos conseguir en determinadas realidades.",
+"rendición de cuentas":"Explicar qué se prometió, qué se ha hecho, qué resultados se han conseguido y qué debe corregirse.",
+"rendir cuentas":"Explicar qué se prometió, qué se ha hecho, qué resultados se han conseguido y qué debe corregirse.",
+"reto estratégico":"Una cuestión importante que puede condicionar de forma significativa el futuro del municipio.",
+"retos estratégicos":"Cuestiones importantes que pueden condicionar de forma significativa el futuro del municipio.",
+"actor clave":"Una persona, grupo u organización especialmente importante para entender o cambiar una situación.",
+"actores clave":"Personas, grupos u organizaciones especialmente importantes para entender o cambiar una situación.",
+"hoja de ruta":"El orden de los pasos principales que seguiremos para llegar a un objetivo.",
+"diagnóstico":"Una comprensión ordenada de la situación actual: qué ocurre, por qué y qué es importante.",
+"evidencia":"Datos, hechos u observaciones que ayudan a comprobar si algo es realmente así.",
+"evidencias":"Datos, hechos u observaciones que ayudan a comprobar si algo es realmente así.",
+"supuesto":"Algo que creemos que puede ser cierto, pero que todavía no hemos comprobado.",
+"supuestos":"Cosas que creemos que pueden ser ciertas, pero que todavía no hemos comprobado.",
+"hipótesis":"Una explicación o posibilidad que debemos comprobar antes de darla por cierta.",
+"criterio":"La regla o razón que utilizas para valorar opciones y tomar una decisión.",
+"criterios":"Las reglas o razones que utilizas para valorar opciones y tomar una decisión.",
+"prioridad":"Algo que decides atender antes que otras cosas porque es especialmente importante.",
+"prioridades":"Las cuestiones que decides atender antes que otras porque son especialmente importantes.",
+"propósito":"La razón profunda por la que quieres hacer algo y para qué merece la pena hacerlo.",
+"señal":"Un indicio que puede ayudarnos a entender qué está ocurriendo o qué puede ocurrir.",
+"señales":"Indicios que pueden ayudarnos a entender qué está ocurriendo o qué puede ocurrir.",
+"actor":"Una persona, grupo u organización que influye en una cuestión o puede verse afectada por ella.",
+"actores":"Personas, grupos u organizaciones que influyen en una cuestión o pueden verse afectadas por ella.",
+"red":"Un conjunto de personas u organizaciones relacionadas entre sí que pueden influirse mutuamente.",
+"redes":"Conjuntos de personas u organizaciones relacionadas entre sí que pueden influirse mutuamente.",
+"activo":"Algo valioso que ya existe y que puede ayudar: personas, conocimientos, espacios, empresas, patrimonio, asociaciones, etc.",
+"activos":"Recursos o capacidades valiosas que ya existen y que pueden ayudar al municipio o al proyecto.",
+"tendencia":"Un cambio que se está produciendo con el tiempo y que puede afectar al municipio.",
+"tendencias":"Cambios que se están produciendo con el tiempo y que pueden afectar al municipio.",
+"escenario":"Una posible situación futura que utilizamos para pensar qué podría ocurrir.",
+"escenarios":"Posibles situaciones futuras que utilizamos para pensar qué podría ocurrir.",
+"viabilidad":"Comprobar si algo puede hacerse realmente con el dinero, tiempo, recursos y condiciones disponibles.",
+"secuenciar":"Decidir en qué orden deben realizarse diferentes actuaciones.",
+"indicador":"Una medida o señal concreta que permite saber si estamos avanzando o mejorando.",
+"indicadores":"Medidas o señales concretas que permiten saber si estamos avanzando o mejorando.",
+"umbral":"El nivel a partir del cual decidimos que hay que actuar, revisar algo o tomar una decisión.",
+"umbrales":"Los niveles a partir de los cuales decidimos que hay que actuar, revisar algo o tomar una decisión.",
+"hito":"Un momento o resultado importante que permite comprobar que estamos avanzando.",
+"hitos":"Momentos o resultados importantes que permiten comprobar que estamos avanzando.",
+"contrastar":"Comparar una idea con datos, otras opiniones o la realidad para comprobar si se sostiene.",
+"contraste":"La comprobación de una idea mediante datos, otras opiniones o la realidad.",
+"posicionamiento":"La idea clara y diferenciada que queremos que las personas asocien con nuestra candidatura.",
+"relato":"La manera coherente de explicar qué vemos, qué queremos cambiar y hacia dónde queremos ir.",
+"coherencia":"Que lo que pensamos, decimos, proponemos y hacemos no se contradiga.",
+"reputación":"La opinión y confianza que otras personas van formando sobre ti o tu candidatura.",
+"protocolo":"Una forma previamente acordada de actuar cuando ocurre una determinada situación.",
+"gobernabilidad":"La capacidad para formar y mantener un gobierno que pueda tomar decisiones y funcionar con estabilidad.",
+"legitimidad":"El reconocimiento de que una persona o decisión tiene razones válidas para ejercer una responsabilidad.",
+"inacción":"Decidir no actuar. También puede tener consecuencias y costes.",
+"mitigación":"Medidas destinadas a reducir los efectos negativos de una decisión o problema.",
+"reversibilidad":"La posibilidad de cambiar o retirar una decisión si comprobamos que no funciona como esperábamos.",
+"piloto":"Una prueba limitada de una medida antes de aplicarla de manera general.",
+"proporcionalidad":"Que una decisión no cause un perjuicio mayor del necesario para conseguir su objetivo.",
+"causalidad":"Poder afirmar con suficiente fundamento que una cosa ha provocado otra.",
+"triangulación":"Comprobar una misma realidad utilizando varias fuentes o formas diferentes de observarla.",
+"trazabilidad":"Poder saber qué se decidió, por qué se decidió y cómo fue cambiando con el tiempo.",
+"transparencia":"Facilitar información relevante de manera clara para que otras personas puedan conocer y valorar lo que se hace.",
+"legado":"Lo que permanecerá como consecuencia de tu forma de gobernar cuando ya no estés en el cargo."
+};
+const EXCLUDED='textarea,input,button,a,select,option,script,style,code,pre,[contenteditable="true"],.glossary-term,.glossary-popover,.book-text,#aiModal';
+const terms=Object.keys(GLOSSARY).sort((a,b)=>b.length-a.length);
+const lookup=Object.fromEntries(terms.map(t=>[t.toLocaleLowerCase('es'),t]));
+const escaped=terms.map(t=>t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'));
+const rx=new RegExp(`(?<![\\p{L}\\p{N}_])(${escaped.join('|')})(?![\\p{L}\\p{N}_])`,'giu');
+let popover=null,activeTerm=null,scheduled=false;
+
+function ensurePopover(){
+ if(popover)return popover;
+ popover=document.createElement('div');
+ popover.className='glossary-popover';
+ popover.setAttribute('role','dialog');
+ popover.setAttribute('aria-live','polite');
+ popover.hidden=true;
+ popover.innerHTML='<button class="glossary-close" type="button" aria-label="Cerrar definición">×</button><strong id="glossary-title"></strong><p id="glossary-definition"></p>';
+ document.body.appendChild(popover);
+ popover.querySelector('.glossary-close').addEventListener('click',closePopover);
+ return popover;
+}
+function closePopover(){if(popover){popover.hidden=true;activeTerm=null}}
+function positionPopover(el){
+ const p=ensurePopover(),r=el.getBoundingClientRect(),m=10;
+ p.style.left='0px';p.style.top='0px';p.hidden=false;
+ const pr=p.getBoundingClientRect();
+ let left=r.left+r.width/2-pr.width/2;
+ left=Math.max(14,Math.min(left,window.innerWidth-pr.width-14));
+ let top=r.bottom+m;
+ if(top+pr.height>window.innerHeight-14)top=r.top-pr.height-m;
+ top=Math.max(14,top);
+ p.style.left=Math.round(left)+'px';p.style.top=Math.round(top)+'px';
+}
+function openPopover(el){
+ const key=el.dataset.glossaryKey,def=GLOSSARY[key];if(!def)return;
+ const p=ensurePopover();
+ p.querySelector('#glossary-title').textContent=el.textContent.trim().replace(/^./,c=>c.toUpperCase());
+ p.querySelector('#glossary-definition').textContent=def;
+ activeTerm=el;positionPopover(el);
+}
+function annotateTextNode(node){
+ const text=node.nodeValue;rx.lastIndex=0;let match,last=0,changed=false;const frag=document.createDocumentFragment();
+ while((match=rx.exec(text))!==null){
+   changed=true;
+   if(match.index>last)frag.appendChild(document.createTextNode(text.slice(last,match.index)));
+   const visible=match[0],key=lookup[visible.toLocaleLowerCase('es')];
+   if(key){
+     const span=document.createElement('span');
+     span.className='glossary-term';span.tabIndex=0;span.setAttribute('role','button');
+     span.setAttribute('aria-label',visible+'. Pulsar para ver significado.');
+     span.dataset.glossaryKey=key;span.textContent=visible;frag.appendChild(span);
+   }else frag.appendChild(document.createTextNode(visible));
+   last=match.index+visible.length;
+ }
+ if(changed){if(last<text.length)frag.appendChild(document.createTextNode(text.slice(last)));node.parentNode.replaceChild(frag,node)}
+}
+function annotate(){
+ const root=document.getElementById('content');if(!root)return;
+ const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),nodes=[];
+ while(walker.nextNode()){
+   const n=walker.currentNode;
+   if(!n.nodeValue||!n.nodeValue.trim()||!n.parentElement)continue;
+   if(n.parentElement.closest(EXCLUDED))continue;
+   rx.lastIndex=0;if(rx.test(n.nodeValue))nodes.push(n);
+ }
+ nodes.forEach(annotateTextNode);
+}
+function scheduleAnnotate(){if(scheduled)return;scheduled=true;requestAnimationFrame(()=>{scheduled=false;annotate()})}
+document.addEventListener('click',ev=>{
+ const term=ev.target.closest?.('.glossary-term');
+ if(term){ev.preventDefault();ev.stopPropagation();if(activeTerm===term&&popover&&!popover.hidden)closePopover();else openPopover(term);return}
+ if(popover&&!popover.hidden&&!ev.target.closest('.glossary-popover'))closePopover();
+});
+document.addEventListener('keydown',ev=>{
+ const term=ev.target.closest?.('.glossary-term');
+ if(term&&(ev.key==='Enter'||ev.key===' ')){ev.preventDefault();openPopover(term)}
+ else if(ev.key==='Escape')closePopover();
+});
+window.addEventListener('resize',()=>{if(activeTerm&&popover&&!popover.hidden)positionPopover(activeTerm)});
+window.addEventListener('scroll',closePopover,true);
+function boot(){ensurePopover();annotate();const c=document.getElementById('content');if(c)new MutationObserver(scheduleAnnotate).observe(c,{childList:true,subtree:true})}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});else boot();
+})();
+</script>
+
 </body>
 </html>
